@@ -34,6 +34,15 @@ test("OTP requests cannot create arbitrary Auth users and avoid enumeration", ()
   assert.match(supabaseConfig, /enable_signup = false/);
 });
 
+test("OTP requests report an auth outage instead of claiming a code was sent", () => {
+  const actions = source("lib/auth/actions.ts");
+
+  assert.match(actions, /Sign-in is temporarily unavailable\. Try again in a few minutes\./);
+  // Only an unreachable or failing service counts; unknown emails stay generic.
+  assert.match(actions, /name==="AuthRetryableFetchError"\|\|\(typeof status==="number"&&\(status===0\|\|status>=500\)\)/);
+  assert.match(actions, /if\(unavailable\)redirect\(loginUrl\(\{error:AUTH_UNAVAILABLE_MESSAGE,email,next\}\)\);redirect\(loginUrl\(\{sent:"1"/);
+});
+
 test("OTP verification preserves secure redirect and session flow", () => {
   const page = source("app/login/page.tsx");
   const actions = source("lib/auth/actions.ts");
