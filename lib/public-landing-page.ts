@@ -78,7 +78,7 @@ export const defaultPublicLandingPageContent: PublicLandingPageContent = {
     headlineSecondary: "Progress. Intelligence.",
     lead:
       "DM3Oi™ brings customer requests, communications, cases, tasks, workflows, and operational insight together in one secure web-based workspace.",
-    signInLabel: "Sign In to DM3Oi",
+    signInLabel: "Sign In",
     trialLabel: "Request Trial",
     points: [
       "Customer service",
@@ -181,7 +181,7 @@ export const defaultPublicLandingPageContent: PublicLandingPageContent = {
     heading: "People. Work. Progress. Intelligence.",
     body:
       "Access your organization's DM3Oi workspace to continue managing operational work.",
-    buttonLabel: "Sign In to DM3Oi",
+    buttonLabel: "Sign In",
   },
 };
 
